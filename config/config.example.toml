@@ -1,0 +1,19 @@
+# Output file path
+output_path = "/var/www/callsign-notes/merged.txt"
+
+# Sync interval in seconds (default: 1 hour)
+sync_interval_secs = 3600
+
+# Run once and exit (for testing or cron-based runs)
+run_once = false
+
+# Sources in priority order (first listed = highest priority)
+# Notes from all sources are combined with their emojis
+priority_order = ["personal", "qrq-crew", "cwops", "fists"]
+
+# Source definitions: label -> URL
+[sources]
+personal = "https://example.com/my-notes.txt"
+qrq-crew = "https://raw.githubusercontent.com/jsvana/qrqcrew-site/main/callsign-notes.txt"
+cwops = "https://example.com/cwops-notes.txt"
+fists = "https://example.com/fists-notes.txt"

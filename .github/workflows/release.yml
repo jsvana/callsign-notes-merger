@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Create release archive
+        run: |
+          cd target/release
+          tar -czvf callsign-notes-merger-linux-x86_64.tar.gz callsign-notes-merger
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: callsign-notes-merger-linux-x86_64
+          path: target/release/callsign-notes-merger-linux-x86_64.tar.gz
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: callsign-notes-merger-linux-x86_64
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: callsign-notes-merger-linux-x86_64.tar.gz
+          generate_release_notes: true
