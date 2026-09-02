@@ -17,10 +17,44 @@ pub struct Config {
 
     /// Map of label -> URL
     pub sources: HashMap<String, String>,
+
+    /// Optional GitHub target: commit the merged output to a repo after
+    /// each sync (in addition to writing output_path locally)
+    pub github: Option<GithubConfig>,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+pub struct GithubConfig {
+    pub token: String,
+    pub owner: String,
+    pub repo: String,
+    /// Path of the file within the repo
+    pub path: String,
+
+    #[serde(default = "default_branch")]
+    pub branch: String,
+
+    #[serde(default = "default_commit_author_name")]
+    pub commit_author_name: String,
+
+    #[serde(default = "default_commit_author_email")]
+    pub commit_author_email: String,
 }
 
 fn default_sync_interval() -> u64 {
     3600
+}
+
+fn default_branch() -> String {
+    "main".to_string()
+}
+
+fn default_commit_author_name() -> String {
+    "Callsign Notes Merger".to_string()
+}
+
+fn default_commit_author_email() -> String {
+    "callsign-notes-merger@noreply.github.com".to_string()
 }
 
 impl Config {

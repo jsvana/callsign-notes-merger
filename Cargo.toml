@@ -1,6 +1,6 @@
 [package]
 name = "callsign-notes-merger"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Daemon to merge multiple Ham2K PoLo callsign notes files"
 license = "MIT"
@@ -10,7 +10,7 @@ license = "MIT"
 tokio = { version = "1", features = ["full"] }
 
 # HTTP client
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
 
 # Configuration
 config = "0.14"
@@ -33,6 +33,9 @@ chrono = { version = "0.4", features = ["serde"] }
 
 # Regex for parsing
 regex = "1"
+
+# GitHub contents API payloads
+base64 = "0.22"
 
 [dev-dependencies]
 tokio-test = "0.4"

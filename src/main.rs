@@ -7,11 +7,13 @@ use tracing::{error, info, warn};
 
 mod config;
 mod fetcher;
+mod github;
 mod merger;
 mod parser;
 
 use config::Config;
 use fetcher::Fetcher;
+use github::GithubClient;
 use merger::Merger;
 
 #[derive(Parser)]
@@ -119,6 +121,11 @@ async fn sync_once(config: &Config, to_stdout: bool) -> Result<()> {
         std::fs::rename(&temp_path, &config.output_path)?;
 
         info!("Wrote {} bytes to {:?}", output.len(), config.output_path);
+    }
+
+    if let Some(github_config) = &config.github {
+        let client = GithubClient::new(github_config.clone())?;
+        client.push(&output, merged.len()).await?;
     }
 
     Ok(())

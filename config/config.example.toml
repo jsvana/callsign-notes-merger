@@ -17,3 +17,14 @@ personal = "https://example.com/my-notes.txt"
 qrq-crew = "https://raw.githubusercontent.com/jsvana/qrqcrew-site/main/callsign-notes.txt"
 cwops = "https://example.com/cwops-notes.txt"
 fists = "https://example.com/fists-notes.txt"
+
+# Optional: also commit the merged output to a GitHub repo after each sync.
+# Commits are skipped when nothing but the generation timestamp changed.
+# [github]
+# token = "github_pat_..."
+# owner = "jsvana"
+# repo = "ditdit.club"
+# path = "cwo-qrq-members.txt"
+# branch = "main"              # default: main
+# commit_author_name = "Callsign Notes Merger"   # default
+# commit_author_email = "callsign-notes-merger@noreply.github.com"  # default
